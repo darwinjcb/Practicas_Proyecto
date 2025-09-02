@@ -9,13 +9,9 @@ export interface Props {
 const { fontSize, href, iconSize = "24px", name } = Astro.props;
 ---
 
-<a
-  aria-label={`${name} (external link)`}
-  class="external-link"
-  href={href}
-  rel="noopener noreferrer"
->
+<a class="external-link" href={href} rel="noopener noreferrer">
   {name}
+  <span class="sr-only">(external link)</span>
   <svg
     aria-hidden="true"
     focusable="false"

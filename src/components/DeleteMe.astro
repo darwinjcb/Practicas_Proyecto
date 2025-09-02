@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import ExternalLink from "@utils/ExternalLink.astro";
-import gitHub from "@images/github.svg";
+import codeberg from "@images/codeberg.svg";
 import logoDark from "@images/astronaut-logo-dark.svg";
 import logoLight from "@images/astronaut-logo-light.svg";
 
@@ -37,14 +37,14 @@ const currentYear = new Date().getFullYear();
     <div class="button-wrapper">
       <a
         id="template-button"
-        href="https://github.com/stevefrenzel/astro-naut/generate/"
+        href="https://codeberg.org/repo/create?template_id=657139"
         ><span> Use template</span>
-        <Image alt="GitHub logo" src={gitHub} height={60} width={60} />
+        <Image alt="" src={codeberg} height={60} width={60} />
       </a>
       <p id="template-text">
         (Or check it out on <ExternalLink
-          href="https://github.com/stevefrenzel/astro-naut"
-          name="GitHub"
+          href="https://codeberg.org/stvfrnzl/astro-naut"
+          name="Codeberg"
         /> first)
       </p>
     </div>
@@ -239,9 +239,9 @@ const currentYear = new Date().getFullYear();
       <p>
         Better safe than sorry, am I right? There are multiple ways to add
         security headers to your website and I decided to store them in a
-        <code>netlify.toml</code> file, cause this website was deployed to (you guessed
-        it) <ExternalLink href="https://www.netlify.com/" name="Netlify" />. It
-        contains the following headers, feel free to adjust them to your needs:
+        <code>_headers</code> file. Depending on your situation, you might need to
+        store them in a different way. It contains the following headers, feel free
+        to adjust them to your needs:
       </p>
       <ul>
         <li>Content-Security-Policy</li>
