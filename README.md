@@ -58,7 +58,9 @@ Predefined values for improved SEO can be found in `Layout.astro`. These setting
 
 ## Security headers
 
-Better safe than sorry, am I right? There are multiple ways to add security headers to your website and I decided to store them in a `netlify.toml` file, cause this website was deployed to (you guessed it) [Netlify](https://netlify.com/). It contains the following headers, feel free to adjust them to your needs:
+Better safe than sorry, am I right? There are multiple ways to add security headers to your website and I decided to store them in a `_headers_` file. Depending on your situation, you might need to
+store them in a different way. It contains the following headers, feel free
+to adjust them to your needs:
 
 - Content-Security-Policy
 - X-Frame-Options
