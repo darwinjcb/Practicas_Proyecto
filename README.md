@@ -58,15 +58,19 @@ Predefined values for improved SEO can be found in `Layout.astro`. These setting
 
 ## Security headers
 
-Better safe than sorry, am I right? There are multiple ways to add security headers to your website and I decided to store them in a `_headers_` file. Depending on your situation, you might need to
-store them in a different way. It contains the following headers, feel free
-to adjust them to your needs:
+Better safe than sorry, am I right? There are multiple ways to add security headers to your website and I decided to store them in a `_headers` file. This setup might be to strict for your use case, so go ahead and adjust it accordingly. The following headers are included:
 
+- Cross-Origin-Embedder-Policy
+- Cross-Origin-Opener-Policy
+- Cross-Origin-Resource-Policy
 - Content-Security-Policy
-- X-Frame-Options
-- X-Content-Type-Options
-- Referrer-Policy
 - Permissions-Policy
+- Referrer-Policy
+- Upgrade-Insecure-Requests
+- X-Content-Type-Options
+- X-Frame-Options
+
+This helped me to get an [A+ rating on Security Headers](https://securityheaders.com/?q=https://astro-naut.statichost.eu/) and an [A+ rating on HTTP Observatory Report](https://developer.mozilla.org/en-US/observatory/analyze?host=astro-naut.statichost.eu).
 
 ## Usability
 
@@ -79,6 +83,6 @@ I've added a bunch of handy utilities which will not only improve usability, but
 
 Very proud of the the `ExternalLink.astro` component, as it handles a couple of use cases:
 
-- `aria-label` info for external link
+- `name` prop for accessible and visible name
 - Adjustable font and icon size
 - Lets you configure the `rel` attribute
