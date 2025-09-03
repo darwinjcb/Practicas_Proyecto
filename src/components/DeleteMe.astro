@@ -239,17 +239,30 @@ const currentYear = new Date().getFullYear();
       <p>
         Better safe than sorry, am I right? There are multiple ways to add
         security headers to your website and I decided to store them in a
-        <code>_headers</code> file. Depending on your situation, you might need to
-        store them in a different way. It contains the following headers, feel free
-        to adjust them to your needs:
+        <code>_headers</code> file. This setup might be to strict for your use case,
+        so go ahead and adjust it accordingly. The following headers are included:
       </p>
       <ul>
+        <li>Cross-Origin-Embedder-Policy</li>
+        <li>Cross-Origin-Opener-Policy</li>
+        <li>Cross-Origin-Resource-Policy</li>
         <li>Content-Security-Policy</li>
-        <li>X-Frame-Options</li>
-        <li>X-Content-Type-Options</li>
-        <li>Referrer-Policy</li>
         <li>Permissions-Policy</li>
+        <li>Referrer-Policy</li>
+        <li>Upgrade-Insecure-Requests</li>
+        <li>X-Content-Type-Options</li>
+        <li>X-Frame-Options</li>
       </ul>
+      <p>
+        This helped me to get an <ExternalLink
+          href="https://securityheaders.com/?q=https://astro-naut.statichost.eu/"
+          name="A+ rating on Security Headers"
+        />
+        and an <ExternalLink
+          href="https://developer.mozilla.org/en-US/observatory/analyze?host=astro-naut.statichost.eu"
+          name="A+ rating on HTTP Observatory Report"
+        />. Yeah! 🎉
+      </p>
     </section>
 
     <section aria-label="Usability">
@@ -269,7 +282,7 @@ const currentYear = new Date().getFullYear();
         a couple of use cases:
       </p>
       <ul>
-        <li><code>aria-label</code> info for external link</li>
+        <li><code>name</code> prop for accessible and visible name</li>
         <li>Adjustable font and icon size</li>
         <li>Lets you configure the <code>rel</code> attribute</li>
       </ul>
