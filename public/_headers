@@ -2,8 +2,9 @@
     Cross-Origin-Embedder-Policy: require-corp
     Cross-Origin-Opener-Policy: same-origin
     Cross-Origin-Resource-Policy: cross-origin
-    Content-Security-Policy: default-src 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests;
+    Content-Security-Policy: default-src 'self'; frame-ancestors 'self'; form-action 'self';
     Permissions-Policy: geolocation=(), camera=(), microphone=()
     Referrer-Policy: strict-origin-when-cross-origin
+    Upgrade-Insecure-Requests: 1
     X-Content-Type-Options: nosniff
     X-Frame-Options: DENY
