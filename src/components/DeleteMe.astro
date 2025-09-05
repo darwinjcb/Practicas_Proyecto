@@ -256,12 +256,30 @@ const currentYear = new Date().getFullYear();
       <p>
         This helped me to get an <ExternalLink
           href="https://securityheaders.com/?q=https://astro-naut.statichost.eu/"
-          name="A+ rating on Security Headers"
+          name="A rating on Security Headers"
         />
         and an <ExternalLink
           href="https://developer.mozilla.org/en-US/observatory/analyze?host=astro-naut.statichost.eu"
-          name="A+ rating on HTTP Observatory Report"
-        />. Yeah! 🎉
+          name="B+ rating on HTTP Observatory Report"
+        />.
+      </p>
+
+      <p>
+        When I wanted to test security headers in the past, I had to push my
+        changes, wait for deployment, check if anything's broken, go back to the
+        code, push again and so on. Luckily, Astro offers to test your security
+        headers locally! I stumbled upon this amazing feature by accident in
+        Cassidy's article <ExternalLink
+          href="https://cassidoo.co/post/netlify-astro-headers/"
+          name="Three ways to set headers with Netlify and Astro"
+        />.
+      </p>
+
+      <p>
+        All you gotta do is to add the headers to your <code
+          >astro.config.mjs</code
+        > file. This way you can test everything locally, make sure it works and
+        push the changes once your done.
       </p>
     </section>
 

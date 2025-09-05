@@ -70,7 +70,11 @@ Better safe than sorry, am I right? There are multiple ways to add security head
 - X-Content-Type-Options
 - X-Frame-Options
 
-This helped me to get an [A+ rating on Security Headers](https://securityheaders.com/?q=https://astro-naut.statichost.eu/) and an [A+ rating on HTTP Observatory Report](https://developer.mozilla.org/en-US/observatory/analyze?host=astro-naut.statichost.eu).
+This helped me to get an [A rating on Security Headers](https://securityheaders.com/?q=https://astro-naut.statichost.eu/) and an [B+ rating on HTTP Observatory Report](https://developer.mozilla.org/en-US/observatory/analyze?host=astro-naut.statichost.eu).
+
+When I wanted to test security headers in the past, I had to push my changes, wait for deployment, check if anything's broken, go back to the code, push again and so on. Luckily, Astro offers to test your security headers locally! I stumbled upon this amazing feature by accident in Cassidy's article [Three ways to set headers with Netlify and Astro](https://cassidoo.co/post/netlify-astro-headers/).
+
+All you gotta do is to add the headers to your `astro.config.mjs` file. This way you can test everything locally, make sure it works and push the changes once your done.
 
 ## Usability
 
