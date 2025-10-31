@@ -1,16 +1,113 @@
 ---
-import Layout from "@layouts/Layout.astro";
-import SkipLink from "@utils/SkipLink.astro";
-import DeleteMe from "@components/DeleteMe.astro";
-import BackToTop from "@utils/BackToTop.astro";
+import Layout from "../layouts/Layout.astro";
+import HeroUrl from "../images/AlteracionesOjoMiopia.svg";
+
+// Normaliza la importación (string u objeto con {src})
+const heroSrc = typeof HeroUrl === "string" ? HeroUrl : HeroUrl.src;
 ---
 
-<Layout title="Astronaut - Astro starter template">
-  <SkipLink />
-  <div class="sr-only" id="start"></div>
-  <DeleteMe />
-  <section aria-label="Utilities">
-    <!-- You could also add a theme switch here or anything considered a utility -->
-    <BackToTop />
+<Layout title="Veoptics — Tu visión, nuestra prioridad">
+  <section class="hero-full option1" style={`--hero:url(${heroSrc});`}>
+    <div class="hero-content">
+      <h1>Vemos por tus ojos <span aria-hidden="true">👓</span></h1>
+      <p>Cuida tu salud visual con profesionales de confianza y tecnología de vanguardia.</p>
+      <div class="hero-actions">
+        <a href="/productos" class="btn btn--ghost">Ver productos</a>
+        <a href="/citas" class="btn btn--primary">Agendar cita</a>
+      </div>
+    </div>
   </section>
+
+  <style>
+    /* =====================================================================
+       Fuentes (Opción 1): Montserrat (titulares) + Open Sans (texto)
+       NOTA: Si tu CSP bloquea Google Fonts, verás las fuentes de fallback.
+    ====================================================================== */
+    @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap");
+
+    /* Quita el padding que pone el Layout al <main> para hacer full-bleed */
+    :global(#main){ padding: 0; }
+
+    /* Paleta base (azul clásico profesional) + fallbacks */
+    :root{
+      --blue: #1e90ff;
+      --blue-600: #187bcd;
+      --ink: #0f172a;
+      --ink-inverse: #ffffff;
+      --surface: #ffffff;
+    }
+
+    /* ========================= Hero full-bleed ========================= */
+    .hero-full{
+      width: 100vw;
+      min-height: 100svh;
+      margin-left: calc(50% - 50vw);      /* llega a ambos bordes */
+      background-image: var(--hero);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    /* Si algún día quisieras oscurecer la imagen, descomenta:
+    .hero-full::after{
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.45));
+    }
+    */
+    .hero-content{
+      position: relative; z-index: 1;
+      text-align: center; color: var(--ink-inverse);
+      padding: 1.25rem; max-width: 900px;
+    }
+
+    /* =================== Titular estilo Opción 1 ====================== */
+    .hero-content h1{
+      font-family: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.1rem);
+      margin: 0 0 .75rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      /* Queremos texto oscuro con contorno azul para legibilidad SIN overlay */
+      color: var(--ink);
+      -webkit-text-stroke: 2px var(--blue);
+      text-shadow:
+        2px 0 0 var(--blue), -2px 0 0 var(--blue),
+        0 2px 0 var(--blue),  0 -2px 0 var(--blue),
+        1.5px 1.5px 0 var(--blue), -1.5px -1.5px 0 var(--blue),
+        1.5px -1.5px 0 var(--blue), -1.5px 1.5px 0 var(--blue),
+        0 0 2px #fff, 0 6px 18px rgba(0,0,0,.35);
+    }
+
+    .hero-content p{
+      font-family: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      margin: 0 0 1.1rem;
+      text-shadow: 0 3px 8px rgba(0,0,0,.35);
+    }
+
+    /* ============================ Botones ============================= */
+    .hero-actions{ display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; }
+
+    .btn{
+      display:inline-block; padding:.85rem 1.1rem; border-radius:.5rem;
+      font-family: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      text-decoration:none; line-height:1; transition: .2s transform ease, .25s box-shadow ease, .25s background-color ease;
+      border:1px solid rgba(15,23,42,.15); background:#fff; color:#111;
+      box-shadow: 0 8px 24px rgba(30,144,255,.18);
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:focus-visible{ outline: 3px solid #fff; outline-offset: 3px; }
+
+    .btn--primary{
+      background: var(--blue); border-color: var(--blue); color:#fff;
+      box-shadow: 0 8px 24px rgba(30,144,255,.28);
+    }
+    .btn--primary:hover{ background: var(--blue-600); border-color: var(--blue-600); }
+
+    .btn--ghost{
+      background: #fff; border-color: rgba(15,23,42,.2); color:#111;
+    }
+  </style>
 </Layout>

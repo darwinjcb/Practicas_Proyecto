@@ -38,5 +38,19 @@
 
     /* Other */
     --border-radius: 5px;
+
+    :root {
+      --brand: #0ea5a8;
+      /* teal clínico */
+      --accent: #10b981;
+      /* esmeralda de tus CTAs actuales */
+      --ink: #0f172a;
+      /* texto principal (slate-900) */
+      --ink-inverse: #ffffff;
+      --muted: #64748b;
+      /* descriptivos */
+      --surface: #ffffff;
+    }
+
   }
 }

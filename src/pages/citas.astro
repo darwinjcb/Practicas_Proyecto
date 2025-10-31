@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Prueba from "../components/Prueba.jsx";
+import Booking from "../components/Booking.jsx";
+---
+<Layout title="Agendar cita | Veoptics">
+  <h1>Agendar cita</h1>
+  <Prueba client:load />
+  <Booking client:load />
+</Layout>

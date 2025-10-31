@@ -1,5 +1,8 @@
 import { defineConfig } from "astro/config";
 
+import react from "@astrojs/react";
+import react from '@astrojs/react'
+
 export default defineConfig({
   server: {
     headers: {
@@ -15,5 +18,7 @@ export default defineConfig({
       "X-Frame-Options": "DENY",
     },
   },
+
   site: "https://astro-naut.statichost.eu/",
+  integrations: [react()],
 });

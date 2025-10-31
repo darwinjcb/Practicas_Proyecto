@@ -1,0 +1,20 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    container_name: veoptics_db
+    environment:
+      POSTGRES_USER: veouser
+      POSTGRES_PASSWORD: veopass
+      POSTGRES_DB: veodb
+    ports:
+      - "5432:5432"
+    # Volumen efímero: se borra todo al apagar
+    volumes:
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veouser -d veodb"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
